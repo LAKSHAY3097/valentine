@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  font-family:Arial, sans-serif;
+}
+
+.card{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:320px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  position:relative;
+}
+
+.heart{
+  font-size:55px;
+}
+
+h2{
+  margin:20px 0 10px;
+}
+
+p{
+  font-size:14px;
+  color:#555;
+}
+
+.buttons{
+  margin-top:20px;
+  position:relative;
+  height:50px;
+}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:#ccc;
+  position:absolute;
+  left:120px;
+}
+
+#musicBtn{
+  margin-top:20px;
+  background:#eee;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="heart">💖</div>
+  <h2>Jais, will you be my Valentine?</h2>
+  <p>A little question with a lot of heart 💕</p>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes</button>
+    <button id="no" onclick="moveNo()">No</button>
+  </div>
+
+  <button id="musicBtn" onclick="playMusic()">▶ Play music</button>
+  <p style="font-size:12px;">Background music by Bensound</p>
+</div>
+
+<audio id="bgm">
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function moveNo(){
+  const no=document.getElementById("no");
+  const x=Math.random()*140;
+  const y=Math.random()*30;
+  no.style.left=x+"px";
+  no.style.top=y+"px";
+}
+
+function playMusic(){
+  document.getElementById("bgm").play();
+}
+
+function yesClick(){
+  alert(
+"❤️ For You ❤️\n\n" +
+"Tum meri zindagi ka wo ehsaas ho,\n" +
+"Jo lafzon me bayaan nahi hota.\n" +
+"Saath ho tum to har din Valentine hai,\n" +
+"Tum ho to dil kabhi tanha nahi hota.\n\n" +
+"Always yours 💕"
+  );
+}
+</script>
+
+</body>
+</html>
